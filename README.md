@@ -4,7 +4,7 @@ Perform math calculations directly in your session chat with a simple command.
 
 ## What this module does
 
-This module lets you type expressions in chat and get the result back instantly using `/calc`.
+This module lets you type expressions in chat and get the result back instantly using `/calc` or `/c`.
 
 It is useful for quick arithmetic during sessions without leaving the conversation.
 
@@ -24,6 +24,12 @@ Use the command in chat:
 
 ```text
 /calc (2 + 3) * 4
+```
+
+The shorter alias works the same way:
+
+```text
+/c (2 + 3) * 4
 ```
 
 The result will appear in the chat.

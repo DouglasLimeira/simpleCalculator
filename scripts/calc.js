@@ -1,5 +1,5 @@
 const MAX_EXPRESSION_LENGTH = 200;
-const COMMAND = "/calc";
+const COMMAND_PATTERN = /^\/(?:calc|c)(?:\s+|$)/i;
 
 const OPERATORS = {
   "+": { precedence: 1, associativity: "left", arity: 2, apply: (left, right) => left + right },
@@ -158,7 +158,7 @@ function sendResult(expression) {
 if (typeof Hooks !== "undefined") {
   Hooks.on("chatMessage", (_chatLog, messageText) => {
     const message = messageText.trim();
-    const commandMatch = message.match(/^\/calc(?:\s+|$)/i);
+    const commandMatch = message.match(COMMAND_PATTERN);
     if (!commandMatch) return;
     const expression = message.slice(commandMatch[0].length).trim();
     sendResult(expression);
