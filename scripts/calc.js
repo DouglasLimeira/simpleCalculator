@@ -111,7 +111,7 @@ function toPostfix(tokens) {
     }
 
     operators.push(operatorToken);
-    expectsValue = operator.arity !== 1;
+    expectsValue = true;
   }
 
   if (expectsValue) throw new Error("Invalid equation.");
@@ -142,26 +142,32 @@ function escapeHtml(value) {
   }[character]));
 }
 
-function sendResult(expression) {
+async function sendResult(expression) {
+  let content;
+
   try {
     const result = calculate(expression);
-    ChatMessage.create({
-      content: `<strong>Result:</strong> ${escapeHtml(expression)} = <strong>${formatResult(result)}</strong>`
-    });
+    content = `<strong>Result:</strong> ${escapeHtml(expression)} = <strong>${formatResult(result)}</strong>`;
   } catch (error) {
-    ChatMessage.create({
-      content: `<strong>Calculator:</strong> ${escapeHtml(error.message)}`
-    });
+    content = `<strong>Calculator:</strong> ${escapeHtml(error.message)}`;
   }
+
+  await ChatMessage.create({
+    content,
+    speaker: ChatMessage.getSpeaker()
+  });
 }
 
 if (typeof Hooks !== "undefined") {
-  Hooks.on("chatMessage", (_chatLog, messageText) => {
-    const message = messageText.trim();
-    const commandMatch = message.match(COMMAND_PATTERN);
-    if (!commandMatch) return;
-    const expression = message.slice(commandMatch[0].length).trim();
-    sendResult(expression);
-    return false;
+  Hooks.once("init", () => {
+    Hooks.on("chatMessage", (_chatLog, messageText) => {
+      const message = messageText.trim();
+      const commandMatch = message.match(COMMAND_PATTERN);
+      if (!commandMatch) return;
+
+      const expression = message.slice(commandMatch[0].length).trim();
+      void sendResult(expression);
+      return false;
+    });
   });
 }

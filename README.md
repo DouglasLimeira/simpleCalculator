@@ -4,7 +4,7 @@ Perform math calculations directly in your session chat with a simple command.
 
 ## What this module does
 
-This module lets you type expressions in chat and get the result back instantly using `/calc` or `/c`.
+This Foundry VTT V14 module lets you type expressions in chat and get the result back instantly using `/calc` or `/c`. It uses only Foundry's public client API and has no external module, system, or library dependencies.
 
 It is useful for quick arithmetic during sessions without leaving the conversation.
 
